@@ -1,12 +1,16 @@
-# Serverless AWS Web Application
+# AWS Cloud Résumé
 
-**AWS Cloud Resume Challenge · Python Lambda · DynamoDB · Terraform**
+I built a résumé site with two independent paths. CloudFront serves the static page from a private S3 bucket. A Python Lambda function updates the visitor count in DynamoDB.
+
+[Explore the infrastructure](infra/) · [Run locally](#run-locally) · [View the tests](tests/)
+
+![Local capture of the résumé homepage](preview.png)
+
+**Deployment is offline.** The site runs locally with a placeholder for the visitor count. Terraform defines the AWS resources needed to bring the counter online.
 
 [![Validate](https://github.com/dorrellettienne/Serverless-AWS-Web-Application/actions/workflows/validate.yml/badge.svg)](https://github.com/dorrellettienne/Serverless-AWS-Web-Application/actions/workflows/validate.yml)
 
-A resume website extended into a small serverless application. CloudFront and a private S3 bucket deliver the frontend; a Python Lambda function and DynamoDB provide a visitor counter. Terraform defines the infrastructure, and GitHub Actions validates the code and configuration.
-
-> **Deployment status:** The live AWS infrastructure is currently offline. The code remains available, the frontend runs locally, and Terraform describes how to rebuild the cloud environment.
+## Architecture
 
 ![AWS serverless architecture](docs/cloud-resume-architecture-v5.svg)
 
@@ -81,3 +85,7 @@ docs/                Architecture documentation
 ```
 
 The original AWS Cloud Resume Challenge is the starting point; the broader purpose of this repository is to demonstrate a reproducible, tested serverless application rather than a permanently hosted website.
+
+---
+
+**Related projects**  · [Booking Engine](https://github.com/dorrellettienne/booking-engine) · [Job Match & Application Tracker](https://github.com/dorrellettienne/job-match-application-tracker)
